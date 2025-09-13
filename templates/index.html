@@ -1,0 +1,16 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="stack gap-4">
+  <div>
+    <h1 class="h1">Search</h1>
+    <p class="muted">Type a song name, then play audio-only.</p>
+  </div>
+
+  <form id="search-form" class="search-bar" autocomplete="off">
+    <input type="search" id="search-input" placeholder="Search songs or artists..." aria-label="Search songs" />
+    <button class="btn" type="submit">Search</button>
+  </form>
+
+  <div id="search-results" class="grid results-grid" aria-live="polite"></div>
+</section>
+{% endblock %}

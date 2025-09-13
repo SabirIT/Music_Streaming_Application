@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Music Streaming</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+  </head>
+  <body data-page="{{ page|default('home') }}">
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="{{ url_for('index') }}">Music Streaming</a>
+        <nav class="nav">
+          <a class="nav-link {% if page == 'home' %}active{% endif %}" href="{{ url_for('index') }}">Home</a>
+          <a class="nav-link {% if page == 'library' %}active{% endif %}" href="{{ url_for('library_page') }}">Library</a>
+          <button class="btn-outline" id="open-settings-btn" aria-haspopup="dialog" aria-controls="settings-modal">
+            Settings
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container content">
+      {% block content %}{% endblock %}
+    </main>
+
+    
+
+    <!-- Settings Modal -->
+    <dialog id="settings-modal" class="modal">
+      <form method="dialog" class="modal-box" id="settings-form">
+        <h2 class="modal-title">Settings</h2>
+        <div class="form-group">
+          <label for="youtube-api-key">YouTube API Key</label>
+          <input
+            type="password"
+            id="youtube-api-key"
+            placeholder="Using built-in API key (configured in app.py)"
+            disabled
+            aria-disabled="true"
+          />
+          <small class="help" id="api-key-status">The API key is fixed in code. Update FIXED_YOUTUBE_API_KEY in app.py or set the YOUTUBE_API_KEY environment variable.</small>
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn" disabled aria-disabled="true">Save</button>
+          <button type="button" class="btn-ghost" id="close-settings-btn">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Player Bar -->
+    <section class="player-bar" aria-label="Audio player">
+      <div class="container player-inner">
+        <div class="now-playing">
+          <div class="thumb" id="now-thumb" aria-hidden="true"></div>
+          <div class="meta">
+            <div class="title" id="now-title">Nothing playing</div>
+            <div class="subtitle" id="now-channel"></div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn-outline" id="prev-btn" aria-label="Previous">Prev</button>
+          <button class="btn" id="play-btn" aria-label="Play/Pause">Play</button>
+          <button class="btn-outline" id="next-btn" aria-label="Next">Next</button>
+
+          <span class="time-label" id="current-time" aria-live="off">0:00</span>
+          <input
+            type="range"
+            id="seek"
+            min="0"
+            max="0"
+            value="0"
+            step="0.1"
+            aria-label="Seek position"
+          />
+          <span class="time-label" id="duration" aria-live="polite">0:00</span>
+
+          <input type="range" id="volume" min="0" max="1" step="0.01" aria-label="Volume" />
+          <button class="btn-outline" id="save-btn" aria-label="Save song to library">Save</button>
+        </div>
+        <audio id="audio" preload="none"></audio>
+      </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+  </body>
+</html>

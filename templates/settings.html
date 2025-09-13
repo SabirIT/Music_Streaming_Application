@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="card">
+  <h1 class="h1">Settings</h1>
+  {% if saved %}
+    <div class="alert success" role="status">API key saved.</div>
+  {% endif %}
+  <form method="post" class="settings-form" autocomplete="off">
+    <label for="youtube_api_key">YouTube API Key</label>
+    <input
+      id="youtube_api_key"
+      name="youtube_api_key"
+      type="password"
+      placeholder="Enter your YouTube Data API v3 key"
+      value="{{ current_key }}"
+      required
+    />
+    <div class="actions">
+      <button type="submit" class="btn primary">Save</button>
+      <a href="/" class="btn ghost">Back</a>
+    </div>
+    <p class="muted">Stored securely in data/settings.json on this server.</p>
+  </form>
+</section>
+{% endblock %}
